@@ -521,24 +521,3 @@ body.quiniela-page{margin:0;background:var(--q-bg);color:var(--q-ink);font-famil
     font-size:11px;
   }
 }
-
-
-/* Selector directo de semana: navegación rápida en escritorio y móvil. */
-.q-week-select-wrap{
-  display:flex;align-items:center;gap:8px;min-height:36px;padding:0 11px;
-  border:1px solid #d6deea;border-radius:7px;background:#fff;color:#718096;
-  font-size:9px;font-weight:900;letter-spacing:.7px;white-space:nowrap;
-}
-.q-week-select{
-  min-width:112px;min-height:32px;padding:0 25px 0 8px;border:0;outline:0;
-  background:#fff;color:#17243a;font:inherit;font-size:11px;font-weight:850;
-  letter-spacing:0;cursor:pointer;
-}
-.q-week-select:focus-visible{outline:2px solid #8eadd8;outline-offset:2px;border-radius:4px}
-.q-week-select:disabled{opacity:.55;cursor:not-allowed}
-@media(max-width:520px){
-  .q-week-navigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);align-items:stretch;gap:6px}
-  .q-week-navigation a{min-height:38px;padding:0 5px;text-align:center;white-space:normal;line-height:1.2;font-size:9px}
-  .q-week-select-wrap{min-width:0;justify-content:center;flex-direction:column;gap:1px;padding:3px 4px;font-size:7px}
-  .q-week-select{width:100%;min-width:0;min-height:25px;padding:0 3px;text-align:center;text-align-last:center;font-size:10px}
-}
