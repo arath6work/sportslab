@@ -7,7 +7,7 @@
   <meta name="description" content="Crea, marca y guarda tu quiniela semanal de NFL en SPORTSLAB.">
   <title>Quiniela NFL | SPORTSLAB</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="quiniela.css?v=20261204-correct-pick-checks-v1">
+  <link rel="stylesheet" href="quiniela.css?v=20261219-week-picker-v1">
 </head>
 <body class="quiniela-page">
   <header class="q-topbar">
@@ -24,8 +24,12 @@
       <p class="q-subtitle">Marca quién gana cada encuentro. Después guarda tu pronóstico o captura la tarjeta para compartirla.</p>
       <div class="q-meta"><span id="q-season">TEMPORADA —</span><span id="q-week">SEMANA —</span><span id="q-type">REGULAR</span></div>
       <nav class="q-week-navigation" id="q-week-navigation" aria-label="Navegación entre semanas" hidden>
-        <a class="q-button q-button-secondary" id="q-week-prev" href="#" aria-label="Ir a la semana anterior">← Ir a semana anterior</a>
-        <a class="q-button q-button-secondary" id="q-week-next" href="#" aria-label="Ir a la semana siguiente">Ir a semana siguiente →</a>
+        <a class="q-button q-button-secondary" id="q-week-prev" href="#" aria-label="Ir a la semana anterior">← Semana anterior</a>
+        <label class="q-week-select-wrap" for="q-week-select">
+          <span>IR A SEMANA</span>
+          <select id="q-week-select" class="q-week-select" aria-label="Seleccionar semana"></select>
+        </label>
+        <a class="q-button q-button-secondary" id="q-week-next" href="#" aria-label="Ir a la semana siguiente">Semana siguiente →</a>
       </nav>
     </section>
     <section class="q-account" id="q-account">
