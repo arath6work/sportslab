@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="SPORTSLAB: análisis, estadísticas y tendencias de NFL en Gridiron Lab.">
   <title>SPORTSLAB | Gridiron Lab — NFL Analytics</title>
-  <link rel="stylesheet" href="styles.css?v=20261204-nav-layout-fix-v1">
+  <link rel="stylesheet" href="styles.css?v=20261219-fixed-account-nav-v1">
   <link rel="stylesheet" href="comparator.css?v=20261202-mobile-overflow-fix-v3">
   <link rel="stylesheet" href="quiniela.css?v=20261203-results-v1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -26,14 +26,14 @@
 
   <div class="shell">
     <aside class="sidebar">
-      
-      <button class="nav-item active" data-view="overview"><span>⌂</span><span class="nav-label-text">Inicio</span></button>
-      
-      <button class="nav-item" data-view="partidos"><span>◷</span> Partidos</button>
-      <button class="nav-item" data-view="estadisticas"><span>▤</span> Estadísticas de equipo</button>
-      <button class="nav-item" data-view="tabla"><span>▦</span> Posiciones</button>
-      <button class="nav-item" data-view="playoffs"><span>⌁</span> Playoff Picture</button>
-      <button class="nav-item" data-view="administracion" type="button" hidden><span>⚙</span> Administración</button>
+      <div class="sidebar-scroll" aria-label="Secciones SPORTSLAB">
+        <button class="nav-item active" data-view="overview"><span>⌂</span><span class="nav-label-text">Inicio</span></button>
+        <button class="nav-item" data-view="partidos"><span>◷</span> Partidos</button>
+        <button class="nav-item" data-view="estadisticas"><span>▤</span> Estadísticas de equipo</button>
+        <button class="nav-item" data-view="tabla"><span>▦</span> Posiciones</button>
+        <button class="nav-item" data-view="playoffs"><span>⌁</span> Playoff Picture</button>
+        <button class="nav-item" data-view="administracion" type="button" hidden><span>⚙</span> Administración</button>
+      </div>
       <a class="nav-page-link nav-page-account" id="account-trigger" href="cuenta.html"><span>♙</span> Mi cuenta</a>
     </aside>
 
