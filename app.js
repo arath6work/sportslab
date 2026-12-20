@@ -1403,7 +1403,7 @@ document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click'
  const seasonSelect=$('#season'); const latest=newestSeason();
  const typeSelect=$('#game-type');
  let reloadSeason=false;
- if(seasonSelect&&latest&&seasonSelect.value!==latest){seasonSelect.value=latest;reloadSeason=true;}
+ if(!new URLSearchParams(location.search).has('season')&&seasonSelect&&latest&&seasonSelect.value!==latest){seasonSelect.value=latest;reloadSeason=true;}
  if(btn.dataset.view==='overview'&&typeSelect&&typeSelect.value!=='REG'){typeSelect.value='REG';reloadSeason=true;}
  if(btn.dataset.view==='playoffs'&&typeSelect&&typeSelect.value!=='REG'){typeSelect.value='REG';reloadSeason=true;}
  if(reloadSeason)loadSeason();
@@ -1617,7 +1617,27 @@ async function init(){
    if(newestWithGames)select.value=newestWithGames;
   }
   renderStandingsSubfilters();
+  const routeParams = new URLSearchParams(location.search);
+  const requestedSeason = routeParams.get('season');
+  const requestedType = String(routeParams.get('type') || 'REG').toUpperCase();
+  if (requestedSeason && allData.seasons?.[requestedSeason] && select) select.value = requestedSeason;
+  const typeControl = $('#game-type');
+  if (typeControl && ['REG','POST'].includes(requestedType)) typeControl.value = requestedType;
   loadSeason();
+
+  // Deep links from the weekly quiniela open the matching tab and week.
+  const requestedView = routeParams.get('view');
+  const requestedWeek = routeParams.get('week');
+  if (requestedView && views[requestedView]) {
+   document.querySelector(`.nav-item[data-view="${requestedView}"]`)?.click();
+   if (requestedView === 'partidos' && requestedWeek) {
+    const weekControl = $('#week-filter');
+    if (weekControl && [...weekControl.options].some(option => option.value === requestedWeek)) {
+     weekControl.value = requestedWeek;
+     renderGames();
+    }
+   }
+  }
   const teamRoute=location.hash.match(/^#equipo\/([^/]+)/);if(teamRoute)openTeamProfile(decodeURIComponent(teamRoute[1]),false);
  }catch(error){
   console.error(error);

@@ -7,6 +7,15 @@
   const week = Number(params.get("week"));
   const config = window.SPORTSLAB_CONFIG || {};
   const state = { games: [], picks: {}, user: null, client: null, busy: false, dirty: false };
+  const partidosLink = $("#q-back-to-partidos");
+  if (partidosLink) {
+    const target = new URL("index.html", location.href);
+    target.searchParams.set("view", "partidos");
+    target.searchParams.set("season", season);
+    target.searchParams.set("type", type);
+    if (Number.isInteger(week) && week > 0) target.searchParams.set("week", String(week));
+    partidosLink.href = target.href;
+  }
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const logo = (abbr) => {
     const code = ({WAS:"wsh"}[String(abbr||"").toUpperCase()] || String(abbr||"").toLowerCase());

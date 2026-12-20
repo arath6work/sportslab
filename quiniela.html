@@ -13,7 +13,8 @@
   <header class="q-topbar">
     <a class="q-brand" href="index.html" aria-label="Volver a SPORTSLAB"><span>SPORTS</span><b>LAB</b></a>
     <nav class="q-topbar-links" aria-label="Navegación de quiniela">
-      <a class="q-back" href="index.html">← Volver a Partidos</a>
+      <a class="q-back" href="index.html?view=overview">Inicio</a>
+      <a class="q-back" id="q-back-to-partidos" href="index.html?view=partidos">Ir a partidos</a>
       <a class="q-back q-account-link" href="mi-quiniela.html">Mi quiniela →</a>
     </nav>
   </header>
@@ -53,6 +54,6 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261130-admin-v3"></script>
-  <script src="quiniela.js?v=20261204-correct-pick-checks-v1"></script>
+  <script src="quiniela.js?v=20261219-week-aware-navigation-v1"></script>
 </body>
 </html>

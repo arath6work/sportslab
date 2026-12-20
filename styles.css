@@ -741,3 +741,20 @@ td.sorted-column {
     flex: 0 0 auto;
   }
 }
+
+
+/* FIX MÓVIL: Mi cuenta debe cubrir por completo el contenido que se desplaza detrás. */
+@media (max-width: 760px) {
+  .shell > .sidebar > .nav-page-account {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 30 !important;
+    isolation: isolate;
+    flex: 0 0 auto !important;
+    background: #fff !important;
+    background-color: #fff !important;
+    opacity: 1 !important;
+    border-left: 1px solid #e1e6ee !important;
+    box-shadow: -10px 0 14px -12px rgba(23, 36, 58, .45) !important;
+  }
+}

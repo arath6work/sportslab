@@ -44,11 +44,12 @@
     const season = String(selectedSeason);
     const games = regGames(season);
     const weekMax = currentWeekFor(season);
+    const allSeasonWeeks = [...new Set(games.map(g => Number(g.week)).filter(n => Number.isInteger(n) && n > 0))].sort((a,b) => a-b);
     const currentLink = $("#account-quiniela-current-link");
     if (currentLink) currentLink.href = `quiniela.html?season=${encodeURIComponent(season)}&type=REG&week=${weekMax || 1}`;
     const savedByWeek = new Map(rows.filter(r => String(r.season) === season && String(r.game_type || "REG").toUpperCase() === "REG").map(r => [Number(r.week), r]));
     const weeks = [];
-    for (let week = 1; week <= weekMax; week++) {
+    for (const week of allSeasonWeeks) {
       const weekGames = games.filter(g => Number(g.week) === week);
       const row = savedByWeek.get(week) || null;
       weeks.push({ week, ...evaluateWeek(weekGames, row) });
@@ -68,8 +69,8 @@
       <article class="account-quiniela-stat"><span>Promedio de puntos / semana terminada</span><strong>${avgPoints.toFixed(1)}</strong></article>
       <article class="account-quiniela-stat"><span>Promedio de partidos / semana terminada</span><strong>${avgGames.toFixed(1)}</strong></article>
       <p class="account-quiniela-footnote">${totalPoints} aciertos · ${totalEvaluatedPicks} picks evaluados · ${totalSelected} picks guardados · ${completedWeeks} semanas completas</p>`;
-    if (!weekMax) {
-      history.innerHTML = '<p class="account-quiniela-empty">La temporada todavía no tiene semanas iniciadas en el calendario.</p>';
+    if (!allSeasonWeeks.length) {
+      history.innerHTML = '<p class="account-quiniela-empty">La temporada no tiene semanas disponibles en el calendario.</p>';
       return;
     }
     history.innerHTML = `<div class="account-quiniela-table account-quiniela-week-table">
@@ -109,7 +110,7 @@
       if (!seasons.includes(selectedSeason)) selectedSeason = seasons[0];
       seasonSelect.value = selectedSeason;
       render();
-      note.textContent = "Se muestran todas las semanas desde la 1 hasta la semana corriente. Las semanas sin picks guardados aparecen en cero; los partidos pendientes no se evalúan.";
+      note.textContent = "Se muestran todas las semanas disponibles de la temporada, incluidas las futuras. Las semanas sin picks guardados aparecen en cero; los partidos pendientes no se evalúan.";
       if (loginLink) loginLink.hidden = true;
     } catch (error) {
       console.error("SPORTSLAB quiniela stats error:", error);
