@@ -741,3 +741,66 @@ td.sorted-column {
     flex: 0 0 auto;
   }
 }
+
+
+/* Navegación principal móvil: solo las secciones se desplazan; Mi cuenta permanece como botón independiente. */
+.shell > .sidebar{
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  min-width:0;
+  overflow:hidden;
+  padding-left:clamp(8px,3vw,40px);
+  padding-right:0;
+}
+.shell > .sidebar > .sidebar-scroll{
+  display:flex;
+  flex:1 1 auto;
+  align-items:stretch;
+  gap:4px;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.shell > .sidebar > .sidebar-scroll::-webkit-scrollbar{display:none}
+.shell > .sidebar > .sidebar-scroll > .nav-item{flex:0 0 auto}
+.shell > .sidebar > .nav-page-account{
+  position:relative!important;
+  inset:auto!important;
+  z-index:7;
+  flex:0 0 auto;
+  align-self:stretch;
+  margin:0!important;
+  min-height:100%;
+  padding:0 20px;
+  border-left:1px solid #e1e6ee;
+  background:#fff;
+  box-shadow:-7px 0 12px -12px #17243a66;
+}
+@media(max-width:700px){
+  .shell > .sidebar{
+    top:58px;
+    padding-left:6px;
+    padding-right:0;
+    gap:0;
+  }
+  .shell > .sidebar > .sidebar-scroll{
+    flex:1 1 0;
+    gap:2px;
+  }
+  .shell > .sidebar > .sidebar-scroll > .nav-item{
+    padding:12px 9px;
+    font-size:10px;
+  }
+  .shell > .sidebar > .nav-page-account{
+    width:auto;
+    padding:0 12px;
+    margin-left:0!important;
+    font-size:10px;
+    white-space:nowrap;
+    box-shadow:-5px 0 10px -10px #17243a66;
+  }
+}
