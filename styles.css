@@ -743,49 +743,56 @@ td.sorted-column {
 }
 
 
-/* FIX DEFINITIVO — Mi cuenta siempre opaco sobre la navegación horizontal móvil. */
-.shell > .sidebar > .nav-page-account {
-  position: sticky !important;
-  right: 0 !important;
-  z-index: 9999 !important;
-  isolation: isolate !important;
-  opacity: 1 !important;
-  background: #fff !important;
-  background-color: rgb(255, 255, 255) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  mix-blend-mode: normal !important;
-  filter: none !important;
-  box-shadow: -12px 0 16px -10px rgba(23, 36, 58, .22) !important;
-}
-
-.shell > .sidebar > .nav-page-account:hover,
-.shell > .sidebar > .nav-page-account:focus-visible {
-  background: #f8fafc !important;
-  background-color: rgb(248, 250, 252) !important;
-}
-
+/* NAV MÓVIL — Mi cuenta funciona como remate opaco de la barra y tapa el carrusel detrás. */
 @media (max-width: 760px) {
   .shell > .sidebar {
+    position: sticky;
     isolation: isolate;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-right: 0 !important;
   }
 
   .shell > .sidebar > .nav-page-account {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 50 !important;
+    isolation: isolate;
     flex: 0 0 auto !important;
     margin-left: auto !important;
+    margin-right: 0 !important;
     align-self: stretch;
-    min-width: max-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff !important;
+    background-color: #fff !important;
+    border-left: 1px solid #dfe3e8 !important;
+    border-right: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: -10px 0 14px -12px rgba(20, 30, 45, .35) !important;
     opacity: 1 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
-  .shell > .sidebar > .nav-page-account::before {
+  /* Extiende el fondo hasta el borde físico de la pantalla: oculta el texto que sigue desplazándose. */
+  .shell > .sidebar > .nav-page-account::after {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0;
+    top: -1px;
+    bottom: -1px;
+    left: 100%;
+    width: max(32px, env(safe-area-inset-right));
     background: #fff;
-    opacity: 1;
+    border-bottom: 1px solid var(--line);
     pointer-events: none;
+  }
+
+  .shell > .sidebar > .nav-page-account:hover,
+  .shell > .sidebar > .nav-page-account:focus-visible {
+    background: #fff !important;
+    background-color: #fff !important;
   }
 }
