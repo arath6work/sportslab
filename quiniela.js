@@ -39,8 +39,8 @@
   };
 
   const renderWeekNavigation=(scopeGames)=>{
-    const nav=$("#q-week-navigation"),prev=$("#q-week-prev"),next=$("#q-week-next"),select=$("#q-week-select");
-    if(!nav||!prev||!next||!select)return;
+    const nav=$("#q-week-navigation"),prev=$("#q-week-prev"),next=$("#q-week-next");
+    if(!nav||!prev||!next)return;
     const available=[...new Set((scopeGames||[]).map(g=>Number(g.week)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
     const previous=available.filter(n=>n<week).pop();
     const following=available.find(n=>n>week);
@@ -53,14 +53,12 @@
       }
       link.hidden=false;
       link.href=makeUrl(target);
-      link.textContent=direction==="prev"?`← Semana ${target}`:`Semana ${target} →`;
+      link.textContent=direction==="prev"?`← Ir a semana ${target}`:`Ir a semana ${target} →`;
       link.setAttribute("aria-label",`Ir a la semana ${target}`);
     };
     configure(prev,previous,"prev");
     configure(next,following,"next");
-    select.innerHTML=available.map(n=>`<option value="${n}" ${n===week?"selected":""}>Semana ${n}</option>`).join("");
-    select.disabled=available.length<2;
-    nav.hidden=available.length<2;
+    nav.hidden=previous==null&&following==null;
   };
 
   const setStatus=(message,kind="")=>{const el=$("#q-save-status");el.textContent=message;el.dataset.kind=kind;};
@@ -153,16 +151,6 @@
     if(state.dirty&&!window.confirm("Tienes selecciones sin guardar. Si cambias de semana, perderás esos cambios. ¿Quieres continuar?")){
       event.preventDefault();
     }
-  });
-  $("#q-week-select").addEventListener("change",event=>{
-    const target=Number(event.target.value);
-    if(!Number.isInteger(target)||target<1)return;
-    if(state.busy){event.target.value=String(week);return;}
-    if(state.dirty&&!window.confirm("Tienes selecciones sin guardar. Si cambias de semana, perderás esos cambios. ¿Quieres continuar?")){
-      event.target.value=String(week);
-      return;
-    }
-    window.location.href=`quiniela.html?season=${encodeURIComponent(season)}&type=${encodeURIComponent(type)}&week=${target}`;
   });
   $("#q-save").addEventListener("click",save);
   $("#q-capture").addEventListener("click",()=>{const active=document.body.classList.toggle("q-capture-mode");$("#q-capture").textContent=active?"Salir de vista":"Vista para captura";window.scrollTo({top:0,behavior:"smooth"});});
