@@ -15,6 +15,10 @@
   const passwordInput = $("#auth-password");
   const confirmWrap = $("#auth-confirm-wrap");
   const confirmInput = $("#auth-password-confirm");
+  const forgotLink = $("#auth-forgot-password");
+  const recoveryForm = $("#password-recovery-form");
+  const recoveryPassword = $("#recovery-password");
+  const recoveryConfirm = $("#recovery-password-confirm");
   const accountTitle = $("#account-title");
   const accountEyebrow = dialog?.querySelector(".account-dialog-head .eyebrow");
 
@@ -104,6 +108,7 @@
     if (toggle) toggle.textContent = isSignup
       ? "¿Ya tienes cuenta? Iniciar sesión"
       : "¿No tienes cuenta? Crear cuenta";
+    if (forgotLink) forgotLink.hidden = isSignup;
     setPasswordVisibility("auth-password", false);
     setPasswordVisibility("auth-password-confirm", false);
     setFeedback("");
@@ -117,6 +122,7 @@
     if (accountEyebrow) accountEyebrow.textContent = "SPORTSLAB ACCESS";
     accountPanel.hidden = true;
     if (giftForm) giftForm.hidden = true;
+    if (recoveryForm) recoveryForm.hidden = true;
     form.hidden = !configured;
     configNote.hidden = configured;
     if (!configured) {
@@ -210,6 +216,40 @@
     }
   };
 
+  const showRecoveryForm = () => {
+    form.hidden = true;
+    accountPanel.hidden = true;
+    if (recoveryForm) recoveryForm.hidden = false;
+    if (accountTitle) accountTitle.textContent = "Restablecer contraseña";
+    if (accountEyebrow) accountEyebrow.textContent = "RECUPERACIÓN DE ACCESO";
+    if (recoveryPassword) recoveryPassword.value = "";
+    if (recoveryConfirm) recoveryConfirm.value = "";
+    setFeedback("Crea una contraseña nueva para tu cuenta SPORTSLAB.");
+  };
+
+  const requestPasswordReset = async () => {
+    if (!client || busy) return;
+    const email = emailInput.value.trim().toLowerCase();
+    if (!email) {
+      setFeedback("Escribe primero el correo asociado a tu cuenta.", "error");
+      emailInput.focus();
+      return;
+    }
+    const redirectTo = `${window.location.origin}${window.location.pathname}?password-recovery=1`;
+    setBusy(true);
+    setFeedback("");
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      setFeedback("Si existe una cuenta con ese correo, recibirás un enlace para crear una contraseña nueva. Revisa también spam.", "success");
+    } catch (error) {
+      console.error("SPORTSLAB password reset request error:", error);
+      setFeedback(error.message || "No se pudo enviar el correo de recuperación.", "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const openDialog = () => {
     setFeedback("");
     if (typeof dialog.showModal === "function") {
@@ -233,6 +273,49 @@
   });
   $("#auth-mode-toggle")?.addEventListener("click", () => {
     setMode(mode === "signin" ? "signup" : "signin");
+  });
+
+  forgotLink?.addEventListener("click", requestPasswordReset);
+  $("#recovery-back-to-signin")?.addEventListener("click", () => {
+    if (recoveryForm) recoveryForm.hidden = true;
+    form.hidden = false;
+    setMode("signin");
+    setFeedback("");
+  });
+
+  recoveryForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!client || busy || !recoveryPassword || !recoveryConfirm) return;
+    const password = recoveryPassword.value;
+    const confirmation = recoveryConfirm.value;
+    if (password.length < 8) {
+      setFeedback("La contraseña debe tener al menos 8 caracteres.", "error");
+      recoveryPassword.focus();
+      return;
+    }
+    if (password !== confirmation) {
+      setFeedback("Las contraseñas no coinciden.", "error");
+      recoveryConfirm.focus();
+      return;
+    }
+    setBusy(true);
+    setFeedback("");
+    const submit = $("#recovery-submit");
+    if (submit) submit.disabled = true;
+    try {
+      const { data, error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      recoveryForm.hidden = true;
+      form.hidden = true;
+      if (data?.user) await refreshAccount(data.user);
+      setFeedback("Tu contraseña se actualizó correctamente. Ya puedes usar tu nueva contraseña.", "success");
+    } catch (error) {
+      console.error("SPORTSLAB password update error:", error);
+      setFeedback(error.message || "No se pudo actualizar la contraseña. Solicita un enlace nuevo e inténtalo otra vez.", "error");
+    } finally {
+      setBusy(false);
+      if (submit) submit.disabled = false;
+    }
   });
 
   dialog.querySelectorAll("[data-toggle-password]").forEach((button) => {
@@ -397,9 +480,15 @@
       }
     });
 
-    client.auth.onAuthStateChange((_event, session) => {
+    client.auth.onAuthStateChange((event, session) => {
       // Avoid awaiting other Supabase calls inside the auth-state callback.
       window.setTimeout(() => {
+        if (event === "PASSWORD_RECOVERY" && session?.user) {
+          currentUser = session.user;
+          showRecoveryForm();
+          openDialog();
+          return;
+        }
         if (session && session.user) refreshAccount(session.user);
         else showSignedOut();
       }, 0);
